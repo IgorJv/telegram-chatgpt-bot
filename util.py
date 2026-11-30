@@ -7,6 +7,7 @@ from telegram.constants import ParseMode
 from telegram.ext import ContextTypes
 
 UTF_16 = 'utf-16'
+UTF_8 = "utf8"
 ERRORS = 'surrogatepass'
 
 # serializes a User object into a string representation
@@ -100,14 +101,14 @@ async def hide_main_menu(update: Update, context: ContextTypes.DEFAULT_TYPE):
 # loads a message from the /resources/messages/ directory
 def load_message(name):
     with open("resources/messages/" + name + ".txt", "r",
-              encoding="utf8") as file:
+              encoding=UTF_8) as file:
         return file.read()
 
 
 # loads a predefined prompt from the /resources/messages/ directory
 def load_prompt(name):
     with open("resources/prompts/" + name + ".txt", "r",
-              encoding="utf8") as file:
+              encoding=UTF_8) as file:
         return file.read()
 
 
