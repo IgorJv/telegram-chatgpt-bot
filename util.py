@@ -9,6 +9,7 @@ from telegram.ext import ContextTypes
 UTF_16 = 'utf-16'
 UTF_8 = "utf8"
 ERRORS = 'surrogatepass'
+TXT = ".txt"
 
 # serializes a User object into a string representation
 def dialog_user_info_to_str(user_data: dict) -> str:
@@ -100,14 +101,14 @@ async def hide_main_menu(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 # loads a message from the /resources/messages/ directory
 def load_message(name):
-    with open("resources/messages/" + name + ".txt", "r",
+    with open("resources/messages/" + name + TXT, "r",
               encoding=UTF_8) as file:
         return file.read()
 
 
 # loads a predefined prompt from the /resources/messages/ directory
 def load_prompt(name):
-    with open("resources/prompts/" + name + ".txt", "r",
+    with open("resources/prompts/" + name + TXT, "r",
               encoding=UTF_8) as file:
         return file.read()
 
