@@ -11,6 +11,7 @@ UTF_8 = "utf8"
 ERRORS = 'surrogatepass'
 TXT = ".txt"
 R = "r"
+RESOURCES = "resources/"
 
 # serializes a User object into a string representation
 def dialog_user_info_to_str(user_data: dict) -> str:
@@ -102,14 +103,14 @@ async def hide_main_menu(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 # loads a message from the /resources/messages/ directory
 def load_message(name):
-    with open("resources/messages/" + name + TXT, R,
+    with open(RESOURCES + "messages/" + name + TXT, R,
               encoding=UTF_8) as file:
         return file.read()
 
 
 # loads a predefined prompt from the /resources/messages/ directory
 def load_prompt(name):
-    with open("resources/prompts/" + name + TXT, R,
+    with open(RESOURCES + "prompts/" + name + TXT, R,
               encoding=UTF_8) as file:
         return file.read()
 
