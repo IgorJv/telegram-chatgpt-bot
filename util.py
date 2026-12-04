@@ -12,6 +12,7 @@ ERRORS = 'surrogatepass'
 TXT = ".txt"
 R = "r"
 RESOURCES = "resources/"
+RB = 'rb'
 
 # serializes a User object into a string representation
 def dialog_user_info_to_str(user_data: dict) -> str:
@@ -78,7 +79,7 @@ async def send_text_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE,
 # sends a photo to the chat
 async def send_image(update: Update, context: ContextTypes.DEFAULT_TYPE,
                      name: str) -> Message:
-    with open(f'resources/images/{name}.jpg', 'rb') as image:
+    with open(f'resources/images/{name}.jpg', RB) as image:
         return await context.bot.send_photo(chat_id=update.effective_chat.id,
                                             photo=image)
 
