@@ -79,7 +79,7 @@ async def send_text_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE,
 # sends a photo to the chat
 async def send_image(update: Update, context: ContextTypes.DEFAULT_TYPE,
                      name: str) -> Message:
-    with open(f'resources/images/{name}.jpg', RB) as image:
+    with open(f'{RESOURCES}images/{name}.jpg', RB) as image:
         return await context.bot.send_photo(chat_id=update.effective_chat.id,
                                             photo=image)
 
