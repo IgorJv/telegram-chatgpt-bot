@@ -13,6 +13,8 @@ SYSTEM = "system"
 TEST_USER = "test-user"
 TEST_QUESTION = "test-question"
 TEST_ANSWER = "test_answer"
+MAX_TOKENS = 3000
+TEMPERATURE = 0.9
 
 def callback(result):
     print(f"The calculation result is: {result}")
@@ -54,8 +56,8 @@ class ChatGptService:
         completion = self.client.chat.completions.create(
             model="gpt-3.5-turbo",  # gpt-4o,  gpt-4-turbo,    gpt-3.5-turbo,  GPT-4o mini
             messages=self.message_list,
-            max_tokens=3000,
-            temperature=0.9
+            max_tokens=MAX_TOKENS,
+            temperature=TEMPERATURE
         )
         message = completion.choices[0].message
         self.message_list.append(message)
