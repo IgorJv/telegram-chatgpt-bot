@@ -15,6 +15,7 @@ TEST_QUESTION = "test-question"
 TEST_ANSWER = "test_answer"
 MAX_TOKENS = 3000
 TEMPERATURE = 0.9
+NUMBER_OF_REQUESTS = 3
 
 def callback(result):
     print(f"The calculation result is: {result}")
@@ -48,7 +49,7 @@ class ChatGptService:
         self.request_cache = {"": ""}
         self.local_address = LOCAL_ADDRESS
         self.username = SK_PROJ
-        self.number_of_requests = 3
+        self.number_of_requests = NUMBER_OF_REQUESTS
 
     @log_execution
     async def send_message_list(self) -> str:
