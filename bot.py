@@ -8,6 +8,7 @@ from gpt import ChatGptService, log_execution
 from util import load_message, load_prompt, send_text_buttons, send_text, \
     send_image, show_main_menu, Dialog, default_callback_handler
 
+RANDOM = 'random'
 
 @log_execution
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -21,7 +22,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     # display the main menu
     await show_main_menu(update, context, {
         'start': 'Main menu',
-        'random': 'Get a random interesting fact 🧠',
+        RANDOM: 'Get a random interesting fact 🧠',
         'gpt': 'Ask ChatGPT a question 🤖',
         'talk': 'Talk to a famous personality 👤',
         'quiz': 'Take a quiz ❓'
@@ -68,12 +69,12 @@ async def text_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 async def random(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    prompt = load_prompt('random')
+    prompt = load_prompt(RANDOM)
 
-    await send_image(update, context, 'random')
+    await send_image(update, context, RANDOM)
     answer = await chat_gpt.send_question(prompt, '')
     await send_text_buttons(update, context, answer, {
-        'random': 'I want another random fact'
+        RANDOM: 'I want another random fact'
     })
 
 
@@ -123,7 +124,7 @@ async def gpt(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await show_main_menu(update, context, message)
 
 app.add_handler(CommandHandler('gpt', gpt))
-app.add_handler(CommandHandler('random', random))
+app.add_handler(CommandHandler(RANDOM, random))
 app.add_handler(CommandHandler('quiz', quiz))
 app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, text_handler))
 # You can register a button handler like this:
