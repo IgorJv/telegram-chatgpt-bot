@@ -9,14 +9,15 @@ from util import load_message, load_prompt, send_text_buttons, send_text, \
     send_image, show_main_menu, Dialog, default_callback_handler
 
 RANDOM = 'random'
+MAIN = 'main'
 
 @log_execution
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    dialog.mode = 'main'
+    dialog.mode = MAIN
 
     # load and display the main screen
-    text = load_message('main')
-    await send_image(update, context, 'main')
+    text = load_message(MAIN)
+    await send_image(update, context, MAIN)
     await send_text(update, context, text)
 
     # display the main menu
