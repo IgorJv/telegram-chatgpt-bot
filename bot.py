@@ -10,6 +10,7 @@ from util import load_message, load_prompt, send_text_buttons, send_text, \
 
 RANDOM = 'random'
 MAIN = 'main'
+GPT = 'gpt'
 
 @log_execution
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -24,7 +25,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await show_main_menu(update, context, {
         'start': 'Main menu',
         RANDOM: 'Get a random interesting fact 🧠',
-        'gpt': 'Ask ChatGPT a question 🤖',
+        GPT: 'Ask ChatGPT a question 🤖',
         'talk': 'Talk to a famous personality 👤',
         'quiz': 'Take a quiz ❓'
         # You can add a new command to the menu like this:
@@ -63,7 +64,7 @@ async def text_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         :return:
     '''
 
-    if dialog.mode == 'gpt':
+    if dialog.mode == GPT:
         await gpt_dialog(update, context)
     else:
         await start(update, context)
@@ -116,15 +117,15 @@ async def random_button(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 @log_execution
 async def gpt(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    dialog.mode = 'gpt'
-    prompt = load_prompt('gpt')
-    message = load_message('gpt')
+    dialog.mode = GPT
+    prompt = load_prompt(GPT)
+    message = load_message(GPT)
     chat_gpt.set_prompt(prompt)
-    await send_image(update, context, 'gpt')
+    await send_image(update, context, GPT)
     await send_text(update, context, message)
     await show_main_menu(update, context, message)
 
-app.add_handler(CommandHandler('gpt', gpt))
+app.add_handler(CommandHandler(GPT, gpt))
 app.add_handler(CommandHandler(RANDOM, random))
 app.add_handler(CommandHandler('quiz', quiz))
 app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, text_handler))
