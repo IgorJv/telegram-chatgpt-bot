@@ -11,6 +11,7 @@ from util import load_message, load_prompt, send_text_buttons, send_text, \
 RANDOM = 'random'
 MAIN = 'main'
 GPT = 'gpt'
+QUIZ = 'quiz'
 
 @log_execution
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -27,7 +28,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         RANDOM: 'Get a random interesting fact 🧠',
         GPT: 'Ask ChatGPT a question 🤖',
         'talk': 'Talk to a famous personality 👤',
-        'quiz': 'Take a quiz ❓'
+        QUIZ: 'Take a quiz ❓'
         # You can add a new command to the menu like this:
         # 'command': 'button text'
     })
@@ -127,7 +128,7 @@ async def gpt(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 app.add_handler(CommandHandler(GPT, gpt))
 app.add_handler(CommandHandler(RANDOM, random))
-app.add_handler(CommandHandler('quiz', quiz))
+app.add_handler(CommandHandler(QUIZ, quiz))
 app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, text_handler))
 # You can register a button handler like this:
 # app.add_handler(CallbackQueryHandler(app_button, pattern='^app_.*'))
