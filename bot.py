@@ -12,6 +12,7 @@ RANDOM = 'random'
 MAIN = 'main'
 GPT = 'gpt'
 QUIZ = 'quiz'
+START = 'start'
 
 @log_execution
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -24,7 +25,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     # display the main menu
     await show_main_menu(update, context, {
-        'start': 'Main menu',
+        START: 'Main menu',
         RANDOM: 'Get a random interesting fact 🧠',
         GPT: 'Ask ChatGPT a question 🤖',
         'talk': 'Talk to a famous personality 👤',
@@ -42,7 +43,7 @@ dialog.mode = None
 chat_gpt = ChatGptService(CHATGPT_TOKEN)
 app = ApplicationBuilder().token("").build()
 
-app.add_handler(CommandHandler('start', start))
+app.add_handler(CommandHandler(START, start))
 
 
 # You can register a command handler like this:
