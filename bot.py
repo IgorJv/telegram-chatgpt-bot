@@ -13,6 +13,7 @@ MAIN = 'main'
 GPT = 'gpt'
 QUIZ = 'quiz'
 START = 'start'
+TALK = 'talk'
 
 @log_execution
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -28,7 +29,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         START: 'Main menu',
         RANDOM: 'Get a random interesting fact 🧠',
         GPT: 'Ask ChatGPT a question 🤖',
-        'talk': 'Talk to a famous personality 👤',
+        TALK: 'Talk to a famous personality 👤',
         QUIZ: 'Take a quiz ❓'
         # You can add a new command to the menu like this:
         # 'command': 'button text'
