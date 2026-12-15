@@ -14,6 +14,7 @@ GPT = 'gpt'
 QUIZ = 'quiz'
 START = 'start'
 TALK = 'talk'
+EMPTY = ""
 
 @log_execution
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -42,7 +43,7 @@ dialog = Dialog()
 dialog.mode = None
 
 chat_gpt = ChatGptService(CHATGPT_TOKEN)
-app = ApplicationBuilder().token("").build()
+app = ApplicationBuilder().token(EMPTY).build()
 
 app.add_handler(CommandHandler(START, start))
 
