@@ -1,3 +1,5 @@
+import asyncio
+
 from openai import OpenAI
 import httpx as httpx
 
@@ -149,3 +151,7 @@ class ChatGptService:
             return self.request_cache[prompt_text]
         print(f"{prompt_text} - {len(self.request_cache)}")
         return self.local_address + USER_ACCOUNT
+
+    @staticmethod
+    def schedule_task(task: asyncio.Task) -> None:
+        print(f"{task}")
