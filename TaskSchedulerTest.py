@@ -36,3 +36,17 @@ async def test_schedule_task_tracks_and_discards_on_completion():
 
     assert result == "done"
     assert task not in TaskScheduler._tasks
+
+async def test_schedule_task_discards_on_execution():
+    async def failing_worker():
+        await asyncio.sleep(0)
+        return RuntimeError("Error")
+
+    task = TaskScheduler.schedule_task(failing_worker())
+    assert task in TaskScheduler._tasks
+
+    with pytest.raises(RuntimeError, match="Error"):
+        await task
+    await asyncio.sleep(0)
+
+    assert task not in TaskScheduler._tasks
