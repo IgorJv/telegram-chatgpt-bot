@@ -49,3 +49,33 @@ class TestSchedulerTest:
         await asyncio.sleep(0)
 
         assert task not in TaskScheduler._tasks
+
+    @pytest.mark.asyncio
+    async def test_schedule_task_cancels_running_task_and_starts_new_one(self):
+        started = asyncio.Event()
+        cancelled = False
+
+        async def worker():
+            nonlocal cancelled
+            started.set()
+            try:
+                await asyncio.sleep(10)
+            except asyncio.CancelledError:
+                cancelled = True
+                raise
+
+        async def new_worker():
+            return "replacement"
+
+        task = asyncio.create_task(worker())
+        await started.wait()
+
+        new_task = TaskScheduler.reschedule_task(task, new_worker)
+        result = await new_task
+
+        with pytest.raises(asyncio.CancelledError):
+            await task
+
+        assert cancelled is True
+        assert task.cancelled()
+        assert result == "replacement"
