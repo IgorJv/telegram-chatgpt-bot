@@ -79,3 +79,25 @@ class TestSchedulerTest:
         assert cancelled is True
         assert task.cancelled()
         assert result == "replacement"
+
+    @pytest.mark.asyncio
+    async def test_reschedule_task_does_not_cancel_already_done_task(self):
+        factory_called = False
+        async def already_finished() -> str:
+            return "old"
+
+        async def replacement() -> str:
+            nonlocal factory_called
+            factory_called = True
+            return "new"
+
+        old_task = asyncio.create_task(already_finished())
+        await old_task
+        assert old_task.done()
+
+        new_task = TaskScheduler.reschedule_task(old_task, replacement)
+        result = await new_task
+
+        assert factory_called is True
+        assert not old_task.cancelled()
+        assert result == "new"
