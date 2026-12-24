@@ -1,7 +1,7 @@
 import asyncio
 import pytest
 
-from TaskScheduler import TaskScheduler
+from utils.TaskScheduler import TaskScheduler
 
 
 class TestSchedulerTest:
