@@ -5,7 +5,7 @@ from telegram.ext import ApplicationBuilder, MessageHandler, filters, \
     CallbackQueryHandler, CommandHandler, ContextTypes
 from credentials import CHATGPT_TOKEN
 from gpt import ChatGptService, log_execution
-from util import load_message, load_prompt, send_text_buttons, send_text, \
+from utils.util import load_message, load_prompt, send_text_buttons, send_text, \
     send_image, show_main_menu, Dialog, default_callback_handler
 
 RANDOM = 'random'
