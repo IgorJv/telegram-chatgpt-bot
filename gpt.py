@@ -1,9 +1,7 @@
-import asyncio
-
 from openai import OpenAI
 import httpx as httpx
 
-from util import log_execution
+from utils.util import log_execution
 
 USER_ACCOUNT = "/account/user/"
 LOCAL_ADDRESS = "http://localhost:8080"
