@@ -72,3 +72,8 @@ class TestChatGptService:
             _, kwargs = mock_openai.call_args
             # "gpt:12345"[:3:-1] == "54321"
             assert kwargs["api_key"] == f"{SK_PROJ}-54321"
+
+    def test_set_prompt_clears_and_sets_system_message(self, service):
+        service.message_list = [{ROLE: USER, CONTENT: "old"}]
+        service.set_prompt("sys prompt")
+        assert service.message_list == [{ROLE: SYSTEM, CONTENT: "sys prompt"}]
