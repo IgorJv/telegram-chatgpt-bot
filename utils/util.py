@@ -9,9 +9,9 @@ from telegram.ext import ContextTypes
 UTF_16 = 'utf-16'
 UTF_8 = "utf8"
 ERRORS = 'surrogatepass'
+RESOURCES = "resources/"
 TXT = ".txt"
 R = "r"
-RESOURCES = "resources/"
 RB = 'rb'
 
 # serializes a User object into a string representation
