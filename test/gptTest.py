@@ -81,3 +81,9 @@ class TestChatGptService:
     def test_get_from_cache_hit(self, service):
         service.request_cache["k"] = "cached-value"
         assert service.get_from_cache("k") == "cached-value"
+
+    def test_get_from_cache_miss(self, service, capsys):
+        result = service.get_from_cache("missing")
+        assert result == LOCAL_ADDRESS + USER_ACCOUNT
+        assert "missing - 1" in capsys.readouterr().out
+
