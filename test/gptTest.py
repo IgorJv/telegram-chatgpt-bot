@@ -41,3 +41,9 @@ class TestHelpers:
     def test_callback_prints_result(self, capsys):
         callback(42)
         assert "The calculation result is: 42" in capsys.readouterr().out
+
+    def test_process_data_multiplies_and_calls_callback(self, capsys):
+        cb = MagicMock()
+        process_data(3, cb)
+        cb.assert_called_once_with(150)
+        assert "Processing data: 3" in capsys.readouterr().out
