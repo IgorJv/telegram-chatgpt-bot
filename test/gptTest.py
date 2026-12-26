@@ -27,6 +27,7 @@ def _make_completion(content: str):
     message = SimpleNamespace(role="assistant", content=content)
     return SimpleNamespace(choices=[SimpleNamespace(role="assistant")]), message
 
+@pytest.fixture
 def service():
     with patch("gpt.OpenAI") as mock_openai, patch("gpt.httpx.Client") as mock_httpx:
         mock_httpx.return_value = MagicMock()
@@ -53,3 +54,14 @@ class TestHelpers:
         out = capsys.readouterr().out
         assert "k: 1" in out
         assert "v: abc" in out
+
+class TestChatGptService:
+    def test_init_with_plain_token(self, service):
+        service._mock_openai.assert_called_once()
+        _, kwargs = service._mock_openai.call_args
+        assert kwargs["api_key"] == "raw-token"
+        assert service.message_list == []
+        assert service.request_cache == {"": ""}
+        assert service.local_address == LOCAL_ADDRESS
+        assert service.username == SK_PROJ
+        assert service.number_of_requests == NUMBER_OF_REQUESTS
