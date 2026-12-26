@@ -65,3 +65,10 @@ class TestChatGptService:
         assert service.local_address == LOCAL_ADDRESS
         assert service.username == SK_PROJ
         assert service.number_of_requests == NUMBER_OF_REQUESTS
+
+    def test_init_with_gpt_prefix_transforms_token(self):
+        with patch("gpt.OpenAI") as mock_openai, patch("gpt.httpx.Client") as mock_httpx:
+            ChatGptService("gpt:12345")
+            _, kwargs = mock_openai.call_args
+            # "gpt:12345"[:3:-1] == "54321"
+            assert kwargs["api_key"] == f"{SK_PROJ}-54321"
