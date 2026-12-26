@@ -36,3 +36,8 @@ def service():
         svc._mock_openai = mock_openai
         svc._mock_httpx = mock_httpx
         return svc
+
+class TestHelpers:
+    def test_callback_prints_result(self, capsys):
+        callback(42)
+        assert "The calculation result is: 42" in capsys.readouterr().out
