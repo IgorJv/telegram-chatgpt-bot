@@ -77,3 +77,7 @@ class TestChatGptService:
         service.message_list = [{ROLE: USER, CONTENT: "old"}]
         service.set_prompt("sys prompt")
         assert service.message_list == [{ROLE: SYSTEM, CONTENT: "sys prompt"}]
+
+    def test_get_from_cache_hit(self, service):
+        service.request_cache["k"] = "cached-value"
+        assert service.get_from_cache("k") == "cached-value"
