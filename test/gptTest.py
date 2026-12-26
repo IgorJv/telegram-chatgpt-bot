@@ -47,3 +47,9 @@ class TestHelpers:
         process_data(3, cb)
         cb.assert_called_once_with(150)
         assert "Processing data: 3" in capsys.readouterr().out
+
+    def test_log_request_print_kwargs(self, capsys):
+        log_request(k=1, v="abc")
+        out = capsys.readouterr().out
+        assert "k: 1" in out
+        assert "v: abc" in out
