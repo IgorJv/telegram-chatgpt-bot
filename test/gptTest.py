@@ -87,3 +87,8 @@ class TestChatGptService:
         assert result == LOCAL_ADDRESS + USER_ACCOUNT
         assert "missing - 1" in capsys.readouterr().out
 
+    @pytest.mark.asyncio
+    async def test_consume_response(self, capsys):
+        result = await ChatGptService.consume_response("RES", 1)
+        assert result == "RES".join(" #################### ")
+        assert "RES - 1" in capsys.readouterr().out
