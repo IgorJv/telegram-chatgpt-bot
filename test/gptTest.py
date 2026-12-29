@@ -92,3 +92,12 @@ class TestChatGptService:
         result = await ChatGptService.consume_response("RES", 1)
         assert result == "RES".join(" #################### ")
         assert "RES - 1" in capsys.readouterr().out
+
+    @pytest.mark.asyncio
+    async def test_add_message(self, service):
+        with patch.object(service, "send_message_list", new=AsyncMock(return_value="reply")) as mock_send:
+            result = await service.add_message("hey")
+
+        assert result == "reply"
+        assert service.message_list == [{ROLE: USER, CONTENT: "hey"}]
+        mock_send.assert_awaited_once()
