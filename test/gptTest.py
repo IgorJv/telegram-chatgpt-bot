@@ -24,8 +24,10 @@ from gpt import (
 )
 
 def _make_completion(content: str):
-    message = SimpleNamespace(role="assistant", content=content)
-    return SimpleNamespace(choices=[SimpleNamespace(role="assistant")]), message
+    message = SimpleNamespace(content=content)
+    choice = SimpleNamespace(message=message)
+    completion = SimpleNamespace(choices=[choice])
+    return completion, message
 
 @pytest.fixture
 def service():
@@ -92,6 +94,25 @@ class TestChatGptService:
         result = await ChatGptService.consume_response("RES", 1)
         assert result == "RES".join(" #################### ")
         assert "RES - 1" in capsys.readouterr().out
+
+    @pytest.mark.asyncio
+    async def test_send_message_list(self, service):
+        completion, message = _make_completion("hello")
+        service.client.chat.completions.create.return_value = completion
+        service.message_list = [{ROLE: USER, CONTENT: "hi"}]
+
+        with patch.object(service, "calculate", new=AsyncMock(return_value="calc-ok")) as mock_calc:
+            result = await service.send_message_list()
+
+        assert result == "hello"
+        assert service.message_list[-1] is message
+        service.client.chat.completions.create.assert_called_once_with(
+            model="gpt-3.5-turbo",
+            messages=service.message_list,
+            max_tokens=MAX_TOKENS,
+            temperature=TEMPERATURE,
+        )
+        mock_calc.assert_awaited_once_with(NUMBER_OF_REQUESTS, NUMBER_OF_REQUESTS)
 
     @pytest.mark.asyncio
     async def test_add_message(self, service):
