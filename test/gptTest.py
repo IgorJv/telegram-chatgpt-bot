@@ -139,3 +139,20 @@ class TestChatGptService:
         ]
         mock_calc.assert_awaited_once_with(NUMBER_OF_REQUESTS, NUMBER_OF_REQUESTS)
         mock_send.assert_awaited_once()
+
+    @pytest.mark.asyncio
+    async def test_send_answer(self, service):
+        with (
+            patch.object(service, "calculate", new=AsyncMock(return_value="calc")) as mock_calc,
+            patch.object(service, "send_message_list", new=AsyncMock(return_value="done")) as mock_send,
+        ):
+            result = await service.send_answer("sys", "a")
+
+        assert result == "done"
+        assert service.retries == NUMBER_OF_REQUESTS
+        assert service.message_list == [
+            {ROLE: SYSTEM, CONTENT: "sys"},
+            {ROLE: USER, CONTENT: "a"},
+        ]
+        mock_calc.assert_awaited_once_with(NUMBER_OF_REQUESTS, NUMBER_OF_REQUESTS)
+        mock_send.assert_awaited_once()
